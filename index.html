@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipe Book - Your Culinary Journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <i class="fas fa-utensils"></i>
+          My Recipe Book
+        </h1>
+        <p class="hero-subtitle">Discover, Create, and Share Amazing Recipes</p>
+      </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Search Bar -->
+      <div class="search-section">
+        <div class="search-container">
+          <i class="fas fa-search search-icon"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search recipes by name or ingredients..."
+          />
+          <button id="clearSearch" class="clear-btn" style="display: none">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <button id="addRecipeBtn" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Add New Recipe
+        </button>
+      </div>
+
+      <!-- Filter Section -->
+      <div class="filter-section">
+        <button class="filter-btn active" data-filter="all">All Recipes</button>
+        <button class="filter-btn" data-filter="breakfast">Breakfast</button>
+        <button class="filter-btn" data-filter="lunch">Lunch</button>
+        <button class="filter-btn" data-filter="dinner">Dinner</button>
+        <button class="filter-btn" data-filter="dessert">Dessert</button>
+      </div>
+
+      <!-- Recipe Grid -->
+      <div id="recipeGrid" class="recipe-grid">
+        <!-- Recipes will be dynamically inserted here -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state" style="display: none">
+        <i class="fas fa-book-open"></i>
+        <h3>No Recipes Found</h3>
+        <p>
+          Start building your recipe collection by adding your first recipe!
+        </p>
+      </div>
+
+      <!-- No Search Results -->
+      <div id="noResults" class="empty-state" style="display: none">
+        <i class="fas fa-search"></i>
+        <h3>No Recipes Match Your Search</h3>
+        <p>Try different keywords or browse all recipes</p>
+      </div>
+    </div>
+
+    <!-- Add/Edit Recipe Modal -->
+    <div id="recipeModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle"><i class="fas fa-edit"></i> Add New Recipe</h2>
+          <button class="close-btn" id="closeModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <form id="recipeForm">
+          <div class="form-group">
+            <label for="recipeName">
+              <i class="fas fa-utensils"></i> Recipe Name *
+            </label>
+            <input
+              type="text"
+              id="recipeName"
+              required
+              placeholder="e.g., Chocolate Chip Cookies"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="recipeCategory">
+              <i class="fas fa-tag"></i> Category *
+            </label>
+            <select id="recipeCategory" required>
+              <option value="">Select a category</option>
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch">Lunch</option>
+              <option value="dinner">Dinner</option>
+              <option value="dessert">Dessert</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prepTime">
+                <i class="fas fa-clock"></i> Prep Time (min) *
+              </label>
+              <input
+                type="number"
+                id="prepTime"
+                required
+                min="1"
+                placeholder="30"
+              />
+            </div>
+            <div class="form-group">
+              <label for="cookTime">
+                <i class="fas fa-fire"></i> Cook Time (min) *
+              </label>
+              <input
+                type="number"
+                id="cookTime"
+                required
+                min="1"
+                placeholder="20"
+              />
+            </div>
+            <div class="form-group">
+              <label for="servings">
+                <i class="fas fa-users"></i> Servings *
+              </label>
+              <input
+                type="number"
+                id="servings"
+                required
+                min="1"
+                placeholder="4"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ingredients">
+              <i class="fas fa-list"></i> Ingredients * (one per line)
+            </label>
+            <textarea
+              id="ingredients"
+              required
+              rows="6"
+              placeholder="2 cups all-purpose flour&#10;1 cup sugar&#10;2 eggs&#10;1/2 cup butter"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="instructions">
+              <i class="fas fa-clipboard-list"></i> Preparation Steps * (one per
+              line)
+            </label>
+            <textarea
+              id="instructions"
+              required
+              rows="8"
+              placeholder="Preheat oven to 350°F&#10;Mix dry ingredients&#10;Beat eggs and sugar&#10;Combine all ingredients"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="imageUrl">
+              <i class="fas fa-image"></i> Image URL *
+            </label>
+            <input
+              type="url"
+              id="imageUrl"
+              required
+              placeholder="https://example.com/image.jpg"
+            />
+            <small>Paste a URL to an image of your finished dish</small>
+          </div>
+
+          <div class="image-preview" id="imagePreview" style="display: none">
+            <img id="previewImg" src="" alt="Recipe preview" />
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="cancelBtn">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i> Save Recipe
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Recipe Detail Modal -->
+    <div id="detailModal" class="modal">
+      <div class="modal-content modal-large">
+        <div class="modal-header">
+          <h2 id="detailTitle"></h2>
+          <button class="close-btn" id="closeDetailModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <div id="recipeDetail" class="recipe-detail">
+          <!-- Recipe details will be inserted here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+      <i class="fas fa-check-circle"></i>
+      <span id="toastMessage"></span>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+
+    <!-- Firebase Config -->
+    <script src="firebase-config.js"></script>
+
+    <!-- Main App -->
+    <script src="app.js"></script>
+  </body>
+</html>
